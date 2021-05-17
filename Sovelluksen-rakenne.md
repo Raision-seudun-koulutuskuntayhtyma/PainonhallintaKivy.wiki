@@ -65,7 +65,7 @@ Erillinen käyttöliittymän määrittelytiedosto mahdollistaa omien elementtity
 Esimerkkikoodissa on luotu elementtiluokka `Big_Label`, joka perii Kivy:n sisäärakennetun `Label`-luokan. Sen ominaisuudet on asetettu halutuiksi (isohko kirjasin ja keltainen väri). Elementtien luokat kirjoitetaan yleensä heti `kv`-tiedoston alkuun ennen varsinaista layout-määritystä `<Glayout>`. 
 
 ### Logiikan yhdistäminen käyttöliittymään
-Pääohjelmaan `main.py` määritellään toimintoja, jotka käynnistetään käyttöliittymätiedostoon `weight.kv` määriteltyjen käynnistimien avulla. Pääohjelmaan on kirjoitettu metodi `calculate_bmi()` ,jolla lasketaan painoindeksi. Määrityksessä viitataan `kv`-tiedoston elementtien tekstiominaisuuksiin.
+Pääohjelmaan `main.py` määritellään toimintoja, jotka käynnistetään käyttöliittymätiedostoon `weight.kv` määriteltyjen käynnistimien (event handler) avulla. Pääohjelmaan on kirjoitettu metodi `calculate_bmi()`, jolla lasketaan painoindeksi. Määrityksessä viitataan `kv`-tiedoston elementtien tekstiominaisuuksiin.
 ``` python
 class Glayout(GridLayout):
     def calculate_bmi(self):
