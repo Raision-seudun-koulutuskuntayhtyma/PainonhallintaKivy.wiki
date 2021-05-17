@@ -1,0 +1,6 @@
+# Kivy-sovelluksen rakenne
+Kivy sovellus voidaan luoda puhtaasti Python-kielellä käyttämällä Kivy-modulien luokkia sekä niihin kuuluvia ominaisuuksia ja metodeja. Tällöin sovelluksen logiikka ja käyttöliittymään liittyvät asetukset määritellään samaan tiedostoon. Useimmissa tilanteissa on järkevää määritellä ulkonäköön jä käytettävyyteen liittyvät asiat erillisessä tiedostossa. Monet kehitysympäristöt määrittelevät käyttöliittymäkomponenttien ominaisuudet XML:n kaltaisissa tiedostoissa. Kivy-sovelluksessa käytetään omaa `kv`-tiedostotyyppiä. 
+
+![kivy-sovelluksen tiedostot](https://github.com/Raision-seudun-koulutuskuntayhtyma/PainonhallintaKivy/blob/main/docs/pictures/Tiedostot.png)
+
+Kuvassa sovellusta varten on luotu pääohjelma `main.py`, johon on sijoitettu `kivy`-kirjaston ja käyttöliittymässä tarvittavien komponenttien luokkien latauskomennot. Sovelluksen pääikkunaa varten on luotu luokka `WeightApp` joka perii Kivy:n `App`-luokan. Sen käyttöliittymään liittyvät asetukset on määritelty `weight.kv`-tiedostossa. Kivy-kieli edellyttää,  että luokan nimi päättyy sanaan `App` ja että `kv`-tiedoston nimi on luokan nimi ilman `App`-loppuliitettä.
