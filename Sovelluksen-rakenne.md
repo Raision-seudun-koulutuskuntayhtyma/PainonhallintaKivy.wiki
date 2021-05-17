@@ -53,7 +53,35 @@ Käyttöliittymän ulkonäkö ja muut ominaisuudet määritellään pääohjelma
         multiline: False
         hint_text: 'Syötä etunimesi'
 ```
+### Toistettavien elementtien määritteleminen
+Erillinen käyttöliittymän määrittelytiedosto mahdollistaa omien elementtityyppien määrittelyn, jolloin asetuksia ei tarvitse toistaa:
 
+```kivy
+# Määritellään otsakkeille oma tyyli
+<Big_Label@Label>:
+    font_size: 24
+    color: 'fcba03'
+```
+Esimerkkikoodissa on luotu elementtiluokka `Big_Label`, joka perii Kivy:n sisäärakennetun `Label`-luokan. Sen ominaisuudet on asetettu halutuiksi (isohko kirjasin ja keltainen väri). Elementtien luokat kirjoitetaan yleensä heti `kv`-tiedoston alkuun ennen varsinaista layout-määritystä `<Glayout>`. 
 
+### Logiikan yhdistäminen käyttöliittymään
+Pääohjelmaan `main.py` määritellään toimintoja, jotka käynnistetään käyttöliittymätiedostoon `weight.kv` määriteltyjen käynnistimien avulla. Pääohjelmaan on kirjoitettu metodi `calculate_bmi()` ,jolla lasketaan painoindeksi. Määrityksessä viitataan `kv`-tiedoston elementtien tekstiominaisuuksiin.
+``` python
+class Glayout(GridLayout):
+    def calculate_bmi(self):
+        person_weight = float(self.weight_text.text) # kv-tiedoston id weight_text
+        person_height = float(self.height_text.text) / 100 # kv-tiedoston id height_text
+        person_bmi = round(person_weight / person_height**2, 1)
+        self.bmi_text.text = str(person_bmi) # kv-tiedoston id bmi_text
+```
+Metodia kutsutaan käyttöliittymätiedostosta seuraavalla tavalla:
 
+```kivy
+Button:
+        id: bmi_button
+        text: 'Laske BMI'
+
+        # Kutsutaan luokan calculate_bmi()-metodia painiketta painamalla
+        # Huomaa, että viittauksessa tarvitaan luokan Glayout id bmi_calculator
+        on_press: bmi_calculator.calculate_bmi()
 ```
