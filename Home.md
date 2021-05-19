@@ -12,4 +12,4 @@ Kirjaston asennusohjeet löytyvät  [Kivy.org:n internetsivustosta](https://kivy
 
 > :warning: Pip pitää vielä päivittää itse virtuaaliympäristöön. Päivityspyyntö ja tarvittava komento näkyvät terminaali-ikkunassa.
 
-> :bulb: Virtuaaliympäristön aktivoinnin voi tehdä avaamalla `Activate.ps1`-skriptin hiiren 2-painikeella `Open in integrated terminal`-valinnalla. Tämän jälkeen ollaan oikeassa hakemistossa. Skripti ajetaan "unix-tyylisesti" komennolla `.\Activate.ps1`.
+> :bulb: Virtuaaliympäristön aktivoinnin voi tehdä avaamalla `Activate.ps1`-skriptin hiiren 2-painikeella `Open in integrated terminal`-valinnalla. Tämän jälkeen ollaan oikeassa hakemistossa. Skripti ajetaan "unix-tyylisesti" komennolla `.\Activate.ps1`. Tämän skriptin suorittaminen vaatii oikeuden suorittaa PowerShell skriptejä. Jos oikeus puuttuu se annetaan `Windows PowerShell (Admin)`-ikkunassa kirjoittamlla komento `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned`
